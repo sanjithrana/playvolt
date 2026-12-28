@@ -15,15 +15,10 @@ mode = "smart"
 [observability]
 enabled = true
 
-# Optional: Uncomment after running:
-#   npx wrangler d1 create playvolt-db
-#   npx wrangler d1 execute playvolt-db --remote --file=./schema.sql
-#   npx wrangler d1 execute playvolt-db --remote --file=./seed-d1.sql
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "playvolt-db"
-# database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+[[d1_databases]]
+binding = "DB"
+database_name = "playvolt-db"
+database_id = "8be9bc67-ce51-47f6-9260-9cce8b6f6228"
 
 # Optional: Uncomment after running:
 #   npx wrangler r2 bucket create playvolt-builds
