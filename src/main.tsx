@@ -1,3 +1,4 @@
+import {Arcade} from "./Arcade";
 import {Walkthrough} from "./GameMonetize";
 import { TopLinks, Destination } from "./Destinations";
 import { Profile } from "./Profile";
@@ -161,6 +162,11 @@ function readRoute() {
     location.replace("/admin");
     return "home";
   }
+  const legacy = /^game\/(16[5-9]|17[0-3])$/.exec(route);
+  if(legacy){
+    const n=Number(legacy[1]);
+    return "arcade/"+(n===166?-1:n===168?-2:-n);
+  }
   return route;
 }
 const pages = [
@@ -264,12 +270,15 @@ const api = async (path: string, body?: any) => {
           : {},
       );
       const ct = r.headers.get("content-type") || "";
-      if (ct.includes("application/json")) {
+      if (path === "state" && r.status === 503) {
+        staticMode = true;
+      } else if (ct.includes("application/json")) {
         const v = await r.json();
         if (!r.ok) throw Error(v.error || "Request failed");
         return v;
+      } else if (path === "state") {
+        staticMode = true;
       }
-      if (path === "state") staticMode = true;
     } catch (e: any) {
       throw e;
     }
@@ -926,6 +935,8 @@ function App() {
   const page = cleanRoute.startsWith("tag/")
     ? "All tags"
     : pages.find((x) => x.toLowerCase() === cleanRoute) || "Home";
+  const [htmlGames,setHtmlGames]=React.useState<any[]>([]);
+  useEffect(()=>{fetch("/api/arcade?originals=1").then(r=>r.json()).then(rows=>{if(Array.isArray(rows))setHtmlGames(rows)}).catch(()=>{})},[]);
   const games = (data?.games || [])
       .filter(
         (g) =>
@@ -957,6 +968,7 @@ function App() {
     window.scrollTo(0, 0);
   }
   function play(g) {
+    if(g.id<0)return go("arcade/"+g.id);
     go("game/" + g.id);
   }
   async function refresh() {
@@ -1182,7 +1194,10 @@ function App() {
     ...games.filter((g) => ART_CODES.has(g.code)),
     ...games.filter((g) => !ART_CODES.has(g.code)),
   ];
-  const hero = artFirst[slide % Math.max(1, artFirst.length)];
+  const nativeGames = games.filter(g => g.code.startsWith("native"));
+  const curated = artFirst.filter(g => !nativeGames.includes(g));
+  const slides = curated.length ? curated : artFirst;
+  const hero = slides[slide % Math.max(1, slides.length)];
   const hub = cleanRoute.startsWith("pixels");
   const rewardProps = {
     api,
@@ -1241,8 +1256,9 @@ function App() {
       </div>
     );
   }
-  const picks = artFirst.filter(g => g.id !== hero?.id).slice(0,18);
-  const otherGames = list.filter(g => g.id !== hero?.id && !picks.some(item => item.id === g.id));
+  const originals = search ? htmlGames.filter(g=>g.title.toLowerCase().includes(search.toLowerCase())) : [...htmlGames,...nativeGames.filter(g => !home || g.id !== hero?.id)];
+  const picks = curated.filter(g => g.id !== hero?.id).slice(0,18);
+  const otherGames = list.filter(g => !originals.includes(g) && g.id !== hero?.id && !picks.some(item => item.id === g.id));
   const sections = home
     ? [
 
@@ -1281,7 +1297,7 @@ function App() {
             : route.startsWith("tag/")
               ? route.slice(4)
               : label(cat.lang, pages, page),
-          list,
+          page === "All Games" && !search ? list.filter(g => !originals.includes(g)) : list,
           "",
         ],
       ];
@@ -1478,6 +1494,8 @@ function App() {
           {!adminPage && <TopLinks route={cleanRoute} go={go} />}
           {adminPage && owner && location.pathname==="/admin/ads" ? <AdsManager games={games} config={data.adsManager} mutate={mutate} busy={busy} enabled={!!settings.ads} /> : adminPage && (!owner || cleanRoute !== "store") ? (
             <Workspace {...{ data, owner, me, settings, mutate, busy, go, T, V }} page="Admin" />
+          ) : cleanRoute.startsWith("arcade/") && !search ? (
+            <Arcade suggestions={[...nativeGames,...htmlGames]} play={play} placement={(variant)=>!data.worlds?.premium && data.worlds?.display!==false && <AdPlacement testNetwork={testNetwork} game={{}} variant={variant}/>} key={cleanRoute} id={Number(cleanRoute.split("/")[1])} go={go}/>
           ) : cleanRoute === "profile" && !search ? (
             <Profile
               me={me}
@@ -1569,7 +1587,7 @@ function App() {
                       </button>
                     </div>
                     <div className="dots">
-                      {artFirst.slice(0, 8).map((g, j) => (
+                      {slides.slice(0, 8).map((g, j) => (
                         <button
                           key={j}
                           aria-label={"Slide " + (j + 1)}
@@ -1582,14 +1600,14 @@ function App() {
                       <button
                         title="Previous"
                         onClick={() =>
-                          S((slide + games.length - 1) % games.length)
+                          S((slide + slides.length - 1) % slides.length)
                         }
                       >
                         <ChevronLeft />
                       </button>
                       <button
                         title="Next"
-                        onClick={() => S((slide + 1) % games.length)}
+                        onClick={() => S((slide + 1) % slides.length)}
                       >
                         <ChevronRight />
                       </button>
@@ -1607,6 +1625,28 @@ function App() {
                       </button>
                     ))}
                   </div>
+                </>
+              )}
+              {(home || search || page === "All Games") && originals.length > 0 && (
+                <div className="originalShelf">
+                  <h2>PlayVolt Originals</h2>
+                  <section className="orbitGrid" aria-label="PlayVolt Originals">
+                    {originals.map(g=>(
+                      <article key={g.id}>
+                        <button className="orbitPlay" data-game={g.id} onClick={()=>{if(g.id>0)track(g.id,"click");play(g)}}>
+                          {g.id<0?<div className="art"><img src={g.cover} alt={g.title}/></div>:<Art g={g} preview={motion && video}/>}
+                          <span><b title={g.title}>{g.title}</b><em>Play Now</em></span>
+                        </button>
+                        {g.id>0 && <button className="orbitFav" aria-label={"Favorite "+g.title} aria-pressed={fav.includes(g.id)} onClick={()=>favorite(g.id)}>
+                          <Star size={14} fill={fav.includes(g.id)?"currentColor":"none"}/>
+                        </button>}
+                      </article>
+                    ))}
+                  </section>
+                </div>
+              )}
+              {home && (
+                <>
                   <section className="orbitGrid" aria-label="Game picks">
                     {picks.map(g=>(
                       <article key={g.id}>
@@ -1698,6 +1738,7 @@ function App() {
                   />
                 </>
               )}
+
               {home && <LibraryHighlights go={go} />}
               {sections.map(([title, items, morePage]: any, idx) => (
                 <div className={home ? "shelf cgShelf" : "shelf"} key={title}>
@@ -1828,6 +1869,7 @@ function App() {
                   </div>
                 </div>
               ))}
+              {(home||page==="All Games"||search) && <Arcade go={go} compact={home} query={search}/>}
               {home && (
                 <div className="call">
                   <Code />
