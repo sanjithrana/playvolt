@@ -1,0 +1,36 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/embed.html
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
+
+/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
+
+/play/*
+  ! X-Frame-Options
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' 'self'; style-src 'unsafe-inline' 'self'; img-src data: blob: 'self'; media-src data: blob: 'self'; font-src data: 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors *
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pv-covers/*
+  Cache-Control: public, max-age=604800
+
+/catalog.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/feed.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/feed.rss
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *

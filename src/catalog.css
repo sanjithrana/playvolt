@@ -1,0 +1,117 @@
+.chips,
+.biz form,
+.requests form,
+.catalogLinks {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.chips button,
+.chips select,
+.biz select,
+.biz input,
+.requests select,
+.requests input,
+.requests button,
+.biz form button,
+.choice,
+.catalogLinks button,
+.prefs select {
+  border: 1px solid #ffffff1a;
+  background: #1d2232;
+  color: #e4eafa;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.chips button:hover,
+.chips button[aria-pressed="true"],
+.choice[aria-pressed="true"],
+.catalogLinks button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #ffffff12;
+}
+.chips b {
+  color: var(--accent);
+  margin-left: auto;
+}
+.biz,
+.findbar {
+  margin: 20px 0;
+  padding: 18px 22px;
+  background: linear-gradient(120deg, #192036, #171726);
+  border-radius: 18px;
+  border: 1px solid #ffffff12;
+}
+.biz p,
+.findbar p,
+.release {
+  color: #c1cbdf;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.biz summary,
+.requests summary {
+  cursor: pointer;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff1c;
+}
+.biz input,
+.requests input {
+  flex: 1 1 240px;
+}
+.biz a,
+.biz form button,
+.requests button {
+  color: var(--accent);
+}
+.biz button:disabled {
+  opacity: 0.5;
+}
+.choice {
+  margin: 9px 0;
+  width: 100%;
+  font-size: 14px;
+}
+.catalogLinks {
+  margin: 24px 0;
+}
+.catalogLinks button {
+  gap: 8px;
+  font-weight: 600;
+}
+.catalogLinks button svg {
+  color: var(--accent);
+}
+.release {
+  font-size: 14px;
+  padding: 10px 0;
+}
+.release b {
+  display: block;
+  color: white;
+}
+.prefs select {
+  width: 100%;
+  margin-top: 8px;
+}
+@media (max-width: 650px) {
+  .findbar,
+  .biz {
+    padding: 12px;
+  }
+  .chips button,
+  .chips select,
+  .catalogLinks button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .chips select {
+    flex: 1 1 40%;
+  }
+}

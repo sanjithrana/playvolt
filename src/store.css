@@ -1,0 +1,121 @@
+.shop {
+  max-width: 1250px;
+  margin: auto;
+  padding-bottom: 50px;
+  overflow-wrap: anywhere;
+}
+.shopHero,
+.shopPanel {
+  background: linear-gradient(125deg, #182138, #15182a);
+  border: 1px solid #ffffff1c;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 32px);
+  margin: 12px 0;
+}
+.shopHero,
+.shopRow,
+.shop form,
+.shop .purse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.shopHero {
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at top right, #1c6a72, transparent 65%),
+    linear-gradient(110deg, #262154, #1b2548);
+}
+.shopHero h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  margin: 10px 0;
+}
+.shop small,
+.shopPanel > b {
+  font-weight: 700;
+  color: #7ff2d8;
+}
+.shop p {
+  color: #bfd0e6;
+  line-height: 1.55;
+}
+.shop button,
+.shop input,
+.shop select,
+.shop a,
+.shop code {
+  max-width: 100%;
+  min-width: 0;
+  background: #11192f;
+  border: 1px solid #ffffff22;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font: inherit;
+  color: #e1eafb;
+}
+.shop button:hover,
+.shop [aria-pressed="true"] {
+  border-color: #68ebce;
+  color: #68ebce;
+}
+.shop button.claim {
+  color: #072224;
+  background: #68ebce;
+  font-weight: 750;
+}
+.shop button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.shop form,
+.shopRow {
+  margin: 16px 0;
+}
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(315px, 100%), 1fr));
+  gap: 15px;
+}
+.shopGrid article {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 12px;
+}
+.shopGrid article p:first-of-type {
+  flex: 1;
+}
+.shopGrid article > * {
+  margin: 0;
+}
+.shop summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.shop label {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.shop label input[type="number"] {
+  width: 105px;
+}
+.shopTable {
+  max-width: 100%;
+  overflow: auto;
+}
+.shop td,
+.shop th {
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #ffffff18;
+}
+.shopNotice {
+  position: sticky;
+  top: 124px;
+  padding: 14px;
+  background: #203f55;
+  border-radius: 14px;
+  z-index: 2;
+}

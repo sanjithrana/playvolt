@@ -1,0 +1,115 @@
+body:has(main,.gameLayout){
+ --ink:#f5f6fc;--paper:#101114;--sea:#5affce;
+ background:radial-gradient(ellipse at 40% 0,#343435,transparent 58%),#0b0c0e;
+ background-attachment:fixed;
+}
+body:has(main,.gameLayout)::before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1344 756'%3E%3Cg fill='%23aaa' opacity='.62'%3E%3Cpath d='M1265 96a32 32 0 1 0 39 38q-48 17-39-38M118 398q2 16 16 17-14 2-16 17-2-15-16-17 14-1 16-17M1240 576q5 26 26 28-22 3-26 28-4-25-26-28 22-2 26-28'/%3E%3Cpath fill='none' stroke='%23aaa' d='M0 563l50-24 33-56 77 16M50 539l27 66 105 37M1344 310l-57-55-82 6 34-42-59-44M1287 255l8-60M0 630a123 123 0 0 1 172 126M1160 0a164 164 0 0 0 184 230'/%3E%3Ccircle cx='50' cy='539' r='4'/%3E%3Ccircle cx='83' cy='483' r='4'/%3E%3Ccircle cx='1287' cy='255' r='4'/%3E%3Ccircle cx='1239' cy='219' r='3'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,radial-gradient(#ffffff5c 1px,transparent 1.6px) 0 0/139px 163px,radial-gradient(#ffffff38 1px,transparent 1.5px) 33px 38px/103px 123px;
+}
+body:has(main,.gameLayout) header{background:#18191bf7;color:white;border-color:#ffffff26;box-shadow:0 4px 22px #0006}
+body:has(main,.gameLayout) header :is(.brand,.random,.studioLink,label input){color:white}
+body:has(main,.gameLayout) header :is(label,.prefButton){background:#292a2c;border-color:#ffffff30;color:#ddd}
+body:has(main,.gameLayout) header label input::placeholder{color:#bdbcc1}
+body:has(main,.gameLayout) header :is(.brand b,.brand svg,.random svg){color:#58ffd0}
+body:has(main,.gameLayout) nav.rail:not(:hover,:focus-within){opacity:0;pointer-events:none}
+body:has(main,.gameLayout) nav.show{background:#191a1e;color:white}
+body main:is(.editionHome,.editionGames){position:relative;background:transparent;color:white;width:min(100%,max(1080px,82vw));max-width:1380px;margin-inline:auto;padding-inline:14px}
+body main:is(.editionHome,.editionGames) .destinations{background:transparent;border-color:#ffffff22}
+body main:is(.editionHome,.editionGames) .destList button{color:#ceced5}
+body main:is(.editionHome,.editionGames) .destList button:is(:hover,[aria-current]){color:#52ffce}
+body .editionHome .homeSpotlight{display:block;margin:14px 0}
+body .editionHome .homeSpotlight .hero{height:clamp(245px,19vw,360px);min-height:0;border:1px solid #ffffff63;box-shadow:0 0 30px #ffffff19;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:start;background-size:cover}
+body .editionHome .hero h1{font-size:clamp(28px,3vw,52px);max-width:38%;margin:8px 0}
+body .editionHome .hero .actions{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);margin:0}
+body .editionHome .hero .actions .primary,.orbitPlay em{background:linear-gradient(110deg,#3df7ea,#83ff93);box-shadow:0 0 16px #3fffb75e,inset 0 0 0 1px #ffffff88;color:#092222;border-radius:8px;white-space:nowrap;font-weight:800}
+body .editionHome .hero .actions button+button{position:absolute;bottom:calc(100% + 12px);left:calc(50% - 20px);display:none}
+.orbitFilters{display:flex;overflow:auto;gap:9px;margin:18px 0;scrollbar-width:thin}
+.orbitFilters button{display:flex;align-items:center;gap:6px;background:linear-gradient(#303134,#222326);color:#eee;border:1px solid #ffffff30;border-radius:30px;white-space:nowrap;padding:8px 13px;font-size:13px;font-weight:600;flex:1;justify-content:center}
+.orbitGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.orbitGrid article{position:relative;border:1px solid #ffffff33;background:linear-gradient(120deg,#303134,#191a1e);border-radius:11px;overflow:hidden;box-shadow:0 6px 12px #0005;transition:transform .22s,border-color .22s}
+.orbitGrid article:is(:hover,:focus-within),.orbitFilters button:hover{border-color:#65ffca;transform:translateY(-3px)}
+.orbitPlay{display:block;width:100%;padding:0;color:white;text-align:left}
+.orbitPlay .art{position:relative;width:100%;aspect-ratio:1.54;overflow:hidden}
+.orbitPlay :is(img,video){width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.orbitPlay>span{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px}
+.orbitPlay b{font-size:12px;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.orbitPlay em{font-style:normal;font-size:10px;padding:5px 6px;border-radius:5px}
+.orbitFav{position:absolute;top:5px;left:5px;background:#141c2ccb;color:#ffda61;padding:5px;display:grid;border-radius:7px}
+body main:is(.editionHome,.editionGames) :is(.shelfTitleBtn,.release,.release b,.gameIntro h1,.homeBrowseRow strong){color:white!important}
+@media(max-width:930px){.orbitGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:660px){
+ .orbitGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body .editionHome .homeSpotlight .hero{padding:15px;justify-content:center}
+ body .editionHome .hero h1{max-width:78%}
+ body .editionHome .hero .actions{bottom:14px;left:14px;transform:none}
+}
+body .orbitGrid .orbitPlay b{color:#fafaff;font-weight:600}
+body .editionHome .newShelf small{color:#c6ced2}
+body .editionHome .newShelf h2,body .editionHome .newShelf h2 button{color:white}
+body .editionGames .gameIntro small{color:#72ffd1}
+body .editionGames .findbar .chips :is(button,select),body .editionHome .homeBrowseRow button{background:#25262a;border:1px solid #ffffff30;color:#f5f6fa}
+body .editionGames .findbar .chips button:is(:hover,[aria-pressed="true"]),body .editionHome .homeBrowseRow button:hover{color:#102222;background:#71ffcf}
+body .editionHome .homeSpotlight .hero .actions{display:contents}
+body .editionHome .hero .actions .primary{position:absolute;bottom:24px;left:50%;transform:translateX(-50%)}
+body .editionHome .hero .actions button+button{display:grid;place-items:center;top:15px;right:15px;left:auto;bottom:auto}
+body .editionHome .hero .actions button+button svg{color:#ffdb61}
+body:has(main,.gameLayout) nav.rail{display:none}
+@media(max-width:930px){
+ body .editionHome .homeSpotlight .hero{justify-content:center}
+ body .editionHome .hero .actions .primary{bottom:14px;left:15px;transform:none}
+}
+@media(min-width:1150px){
+ body .editionGames .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+body .editionHome .orbitGrid > article { display: block; }
+body:has(.gameLayout:not(.theater))::before{opacity:1}
+body:has(main,.gameLayout) header{background:#18191b}
+body:has(main,.gameLayout) header .studioLink{white-space:nowrap;flex-shrink:0}
+body:has(main,.gameLayout) nav.show button{color:#d9fff6}
+body:has(main,.gameLayout) nav.show button:hover{background:#313940}
+body main:has(.shop,.world,.destPage,.hub,.workspace,.comicShelf,.directoryGrid,.readingRoom){background:transparent;color:#f5f6fc}
+body main:has(.world,.shop,.destPage,.hub,.workspace) .destList button,body .gameLayout:not(.theater) .destList button{color:#e3e6ee}
+body .gameLayout:not(.theater) .destList button svg{color:#56efc8}
+body .gameLayout:not(.theater) .destList{border-color:#ffffff26}
+body .gameLayout:not(.theater){width:100%;box-sizing:border-box;padding-inline:clamp(10px,2.3vw,42px)!important}
+body .gameLayout:not(.theater) :is(.leftNext,.rightRail,.gameInfo){background:#1b1d23;color:white;border:1px solid #ffffff21}
+body .gameLayout:not(.theater) :is(.leftNext,.rightRail,.leftSlot) :is(h2,.nextGrid button,.adCaption){color:#e4e5ec}
+body .gameLayout:not(.theater) :is(.leftSlot,.rightRail,.playColumn,.adbox,.creative,.player){min-width:0;max-width:100%;box-sizing:border-box}
+body .gameLayout:not(.theater) .nextGrid img{aspect-ratio:1.52;object-fit:cover;height:auto;width:100%}
+body .gameLayout:not(.theater) .rightRail .creative{width:100%!important;min-width:0!important;overflow:hidden}
+body .editionGames .grid article{border-radius:13px;background:#202126;border:1px solid #ffffff24;overflow:hidden}
+body .editionGames .grid .release{padding:9px 11px;margin:0}
+body .editionGames .grid .card{aspect-ratio:1.55}
+body .orbitGrid .orbitPlay b{font-size:14px}
+body .orbitPlay em{font-size:11px}
+@media(min-width:1200px){
+ body .gameLayout:not(.theater):has(.leftSlot){grid-template-columns:clamp(160px,13vw,220px) minmax(0,1fr) clamp(260px,20vw,340px)!important}
+}
+@media(min-width:761px) and (max-width:1199px){
+ body .gameLayout:not(.theater):has(.leftSlot){grid-template-columns:minmax(0,1fr) 296px!important}
+}
+@media(min-width:931px) and (max-width:1149px){
+ body .editionGames .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:520px){body .orbitGrid .orbitPlay b{font-size:12px}}
+body:has(.gameLayout:not(.theater)){background:radial-gradient(ellipse at 38% 0,#303135,transparent 60%),#0b0c0e;background-attachment:fixed}
+body .gameLayout:not(.theater) .adCaption{color:#c7ccd3!important}
+body main .destinations .destList button:not([aria-current]),body .gameLayout:not(.theater) .destList button{color:#e2e6ed!important}
+body main .destinations .destList button:is([aria-current],:hover){color:#55f2ca!important}
+body .comicShelf :is(.shelfTitle h1,.openEpisode strong),body .world:is(.readingRoom,:has(.directoryGrid)) h1{color:#fafafa}
+body .comicShelf :is(.shelfModes span,.openEpisode small,.shelfCredit),body .world:is(.readingRoom,:has(.directoryGrid)) > p{color:#c3c7d1}
+body .comicShelf .shelfTitle small,body .comicShelf .openEpisode:hover strong{color:#66facb}
+body .world:is(.readingRoom,:has(.directoryGrid)) > .tools :is(input,button,select){background:#25262b;color:#fff}
+body .world:is(.readingRoom,:has(.directoryGrid)) > .tools button[aria-pressed=true]{background:#65faca;color:#132220}
+body .world.readingRoom article p{color:#27221f}
+body .gameLayout:not(.theater) .destList button[aria-current]{background:#143630}
+body .editionGames .grid .release .catalogPlay{float:right;margin:2px 0 4px 6px;background:linear-gradient(110deg,#3df7ea,#83ff93);color:#092222;padding:7px 9px;border-radius:7px;font-size:12px;font-weight:800;transition:box-shadow .2s}
+.catalogPlay:hover{box-shadow:0 0 14px #55ffc477}
+body .editionGames .grid .release b{white-space:normal;overflow:visible}
+@media(max-width:600px){body .editionGames .grid .release .catalogPlay{float:none;width:100%;margin:0 0 6px}}
+@media(max-width:760px){body .gameLayout:not(.theater):has(.leftSlot){grid-template-columns:minmax(0,1fr)!important}}
+body header.adminBar{display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px}
+.adminBar a{color:#70ffce;font-weight:700}
+.adminBar a:last-child{color:#eee;font-size:14px}
+body:has(.adminBar) main{margin:0 auto;padding:90px 4vw 40px;width:100%;max-width:1320px}

@@ -1,0 +1,365 @@
+body {
+  --accent: #54efd4;
+  --base: #080f19;
+  --surface: #111d2b;
+  --glow: #145669;
+  --deep: #045968;
+  --line: #ffffff16;
+  background: var(--base);
+  isolation: isolate;
+}
+body[data-skin="Nebula"] {
+  --accent: #c3a1ff;
+  --base: #0e0b1b;
+  --surface: #1a162a;
+  --glow: #522c92;
+  --deep: #572995;
+}
+body[data-skin="Sunset"] {
+  --accent: #ffad87;
+  --base: #170e18;
+  --surface: #281927;
+  --glow: #913450;
+  --deep: #95284c;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 24% 10%, var(--glow), transparent 49%),
+    radial-gradient(ellipse at 86% 66%, var(--deep), transparent 44%);
+  opacity: 0.36;
+  animation: tide 17s ease-in-out infinite alternate;
+}
+@keyframes tide {
+  to {
+    transform: translate(7%, 4%) scale(1.09);
+  }
+}
+header,
+nav,
+.prefs,
+.panel,
+.player,
+.gameInfo,
+.rightRail,
+.stats > div {
+  background: var(--surface);
+}
+header {
+  padding-left: 18px;
+  gap: 16px;
+}
+.hamb {
+  display: flex;
+}
+.brand {
+  padding: 0;
+  width: auto;
+  margin-right: auto;
+}
+header label {
+  background: #ffffff0d;
+  border-radius: 30px;
+  border-color: #ffffff15;
+}
+header label:focus-within {
+  border-color: var(--accent);
+}
+.brand svg,
+.brand b,
+nav.rail button,
+.studioLink,
+.hero strong,
+.random svg,
+.prefButton,
+.shelf h2 button,
+nav button.active,
+.player h2 button,
+.crumb,
+.heading strong,
+.build strong {
+  color: var(--accent);
+}
+.actions .primary,
+.primary {
+  background: var(--accent);
+}
+nav button.active,
+nav.rail button:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.active svg {
+  fill: none;
+  stroke: currentColor;
+}
+nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glow) transparent;
+}
+nav.show,
+.prefs {
+  animation: enter 0.28s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.hero h1,
+.shelf h2,
+.gameInfo h2,
+.heading h2 {
+  animation: enter 0.46s cubic-bezier(0.18, 0.78, 0.3, 1);
+}
+.hero {
+  height: clamp(250px, 20vw, 360px);
+}
+.prefButton {
+  border-radius: 50%;
+  padding: 9px;
+  background: #ffffff10;
+}
+.prefShade {
+  position: fixed;
+  inset: 0;
+  cursor: default;
+}
+.prefs {
+  width: min(285px, 94vw);
+  border: 1px solid var(--line);
+  top: 62px;
+  right: 12px;
+}
+.prefs > div,
+.prefs > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+.prefs > div {
+  font-weight: 750;
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+.prefs > button {
+  padding: 12px;
+  border-radius: 10px;
+}
+.prefs [aria-pressed] {
+  justify-content: start;
+}
+.prefs [aria-pressed="true"] {
+  background: #ffffff10;
+  color: var(--accent);
+}
+.prefs i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.prefs [role="switch"] i {
+  width: 35px;
+  border-radius: 18px;
+  background: #667080;
+  height: 20px;
+  padding: 3px;
+}
+.prefs [role="switch"] i:before {
+  display: block;
+  content: "";
+  background: white;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.prefs [aria-checked="true"] i {
+  background: var(--accent);
+}
+.prefs [aria-checked="true"] i:before {
+  transform: translateX(15px);
+  background: #081625;
+}
+@media (min-width: 951px) {
+  main {
+    margin-left: 76px;
+  }
+  nav.show {
+    width: 220px;
+    box-shadow: 10px 0 40px #0005;
+  }
+  .shade {
+    top: 74px;
+  }
+  header label {
+    width: 36vw;
+  }
+}
+.shelf .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(205px, 100%), 1fr));
+  gap: 14px;
+}
+.shelf article {
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 0.3s;
+  border-radius: 15px;
+}
+.shelf .card {
+  position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 1.65;
+}
+.shelf .art,
+.shelf .art img,
+.shelf video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shelf .art {
+  background: var(--deep);
+}
+.shelf .card .art img {
+  transition: transform 0.6s ease;
+  object-position: center center;
+}
+.shelf video {
+  animation: fade 0.36s ease;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.shelf .card p {
+  display: none;
+}
+.shelf .card span {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 38px 12px 12px;
+  color: white;
+  display: block;
+  font-size: 16px;
+  background: linear-gradient(transparent, #040913ed);
+  transform: translateY(23px);
+  transition: transform 0.3s;
+}
+.shelf .card span small {
+  display: block;
+  font-size: 12px;
+  margin: 7px 0 0;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.shelf article:is(:hover, :focus-within) {
+  z-index: 2;
+  transform: translateY(-4px) scale(1.07);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 15px 32px #0009;
+}
+.shelf article:is(:hover, :focus-within) .card span {
+  transform: none;
+  background: linear-gradient(transparent, var(--deep) 77%);
+}
+.shelf article:is(:hover, :focus-within) small {
+  opacity: 1;
+}
+.shelf article:is(:hover, :focus-within) .art img {
+  transform: scale(1.13);
+}
+.nextGrid button {
+  transition: transform 0.25s;
+}
+.nextGrid button:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 950px) {
+  header {
+    gap: 10px;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  header label {
+    width: 30vw;
+  }
+  .shelf .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  header {
+    padding-left: 10px;
+    gap: 8px;
+  }
+  header label {
+    width: calc(100% - 28px);
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .studioLink {
+    font-size: 0;
+    gap: 0;
+  }
+  .studioLink svg {
+    display: block;
+    width: 21px;
+  }
+  .shelf .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .shelf .card {
+    aspect-ratio: 1.35;
+  }
+  .shelf .card span {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .shelf h2 button {
+    font-size: 12px;
+  }
+  .hero {
+    height: 275px;
+  }
+}
+.still:before,
+.still *,
+.still *:before {
+  animation: none !important;
+  transition: none !important;
+}
+.still .shelf article:hover,
+.still .shelf article:hover .art img {
+  transform: none;
+}
+.shelf .card span {
+  pointer-events: none;
+}
+@media (min-width: 1300px) {
+  .shelf:has(.grid > article:nth-child(7):last-child) .grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .shelf .card span {
+    font-size: 14px;
+  }
+}

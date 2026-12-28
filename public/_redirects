@@ -1,0 +1,4 @@
+/api/feed.json /feed.json 200
+/api/feed.rss /feed.rss 200
+/api/credits /credits.json 200
+/embed/:id /embed.html?id=:id 302

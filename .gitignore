@@ -1,0 +1,41 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local secrets & environment
+.env
+.env.*
+!.env.example
+owner-key.txt
+*.pem
+*.key
+private/
+
+# Large local databases, archives & backups
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+!data/media.sqlite
+backups/
+*.zip
+
+# Separate local workspace folder
+nexora/
+
+# QA artifacts & scratch files (keep test scripts)
+qa/*
+!qa/portal.cjs
+!qa/worlds.cjs
+!qa/catalog.cjs
+!qa/rewards.cjs
+!qa/store.cjs
+!qa/media.mjs
+!qa/gm.mjs
+
+# Logs & OS / IDE clutter
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://playvolt.pages.dev/sitemap.xml

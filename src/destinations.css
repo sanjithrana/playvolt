@@ -1,0 +1,303 @@
+.destinations {
+  margin: 0 0 18px;
+  min-width: 0;
+}
+.destList {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  background: #ffffff05;
+}
+.destList button {
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+  gap: 6px;
+  padding: 11px 0;
+  border-radius: 12px;
+  color: #d7dfef;
+}
+.destList button svg {
+  color: hsl(var(--hue) 89% 73%);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.destList button:hover,
+.destList button[aria-expanded="true"],
+.destList button[aria-current] {
+  background: #ffffff0d;
+  color: white;
+}
+.destList button[aria-current] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.destList button:hover svg {
+  transform: translateY(-2px);
+}
+.destMore {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.destMore button,
+.destCards button,
+.destPage input {
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff12;
+  font-weight: 600;
+}
+.destMore button:hover,
+.destCards button:hover {
+  color: var(--accent);
+}
+.homeSpotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(240px, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.homeSpotlight .hero {
+  min-width: 0;
+  margin: 0;
+}
+.homeSpotlight .hero h1 {
+  font-size: clamp(28px, 3.5vw, 58px);
+  overflow-wrap: anywhere;
+}
+.picks {
+  display: grid;
+  gap: 14px;
+  grid-template-rows: 1fr 1fr;
+}
+.picks button {
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  align-items: start;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 30px);
+  overflow: hidden;
+  color: white;
+  min-height: 142px;
+  gap: 9px;
+}
+.picks b {
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.05;
+  max-width: 72%;
+}
+.picks small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffecba;
+}
+.picks span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.kitePick {
+  background:
+    radial-gradient(circle at 88% 68%, #ffe6a1 0 10%, transparent 10.5%),
+    linear-gradient(123deg, #392253 20%, #a84778 70%, #ffa764);
+}
+.picks i {
+  position: absolute;
+  z-index: -1;
+  transition: 0.3s;
+  right: 10%;
+  transform: rotate(25deg);
+}
+.kitePick i {
+  width: 22%;
+  aspect-ratio: 0.72;
+  clip-path: polygon(50% 0, 100% 39%, 50% 100%, 0 39%);
+  background: linear-gradient(90deg, #ffbd45 50%, #ff525a 50%);
+  top: 10%;
+}
+.quizPick {
+  background:
+    radial-gradient(circle at 89% 18%, #3c8aca, transparent 60%),
+    linear-gradient(140deg, #162d66, #3147af);
+}
+.quizPick i {
+  color: #6bffe0;
+  font: 900 110px/1 system-ui;
+  text-shadow: 0 7px #1364a0;
+  right: 5%;
+}
+.picks button:hover i {
+  transform: rotate(12deg) scale(1.1);
+}
+.destPage h1 {
+  font-size: 36px;
+  margin: 20px 0 4px;
+}
+.destPage p {
+  color: #b9c5dc;
+  line-height: 1.6;
+}
+.destCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.destCards > div,
+.balanceBox {
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #172437, #21203d);
+}
+.balanceBox b {
+  font-size: 30px;
+  color: var(--accent);
+  margin-left: 12px;
+}
+.destCards video {
+  width: 100%;
+  border-radius: 13px;
+  margin-bottom: 10px;
+}
+.destCards img {
+  width: 76px;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.destCards > button {
+  justify-content: start;
+  text-align: left;
+}
+.destCards > button svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.destPage input {
+  width: min(100%, 450px);
+}
+.gameLayout > .destinations {
+  grid-column: 1/-1;
+  margin: 0;
+}
+@media (max-width: 1370px) {
+  .destList {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .destList button {
+    flex-direction: row;
+    padding: 10px 0;
+  }
+  .destList button svg {
+    width: 16px;
+  }
+}
+@media (max-width: 1110px) {
+  .destList button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 0;
+  }
+  .homeSpotlight {
+    grid-template-columns: 1fr;
+  }
+  .picks {
+    grid-template-rows: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .destList {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+  }
+  .destList button {
+    font-size: clamp(9px, 2.4vw, 12px);
+    padding: 6px 0;
+    gap: 2px;
+  }
+  .picks {
+    gap: 9px;
+  }
+  .picks button {
+    padding: 13px;
+    min-height: 130px;
+  }
+  .picks small {
+    font-size: 8px;
+  }
+  .picks b {
+    font-size: 19px;
+  }
+  .quizPick i {
+    font-size: 57px;
+    top: 27%;
+  }
+  .picks span {
+    font-size: 12px;
+  }
+  .homeSpotlight .hero h1 {
+    font-size: 32px;
+  }
+  .gameLayout > .destinations {
+    margin-top: 42px;
+  }
+}
+.compact .destList {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #425265 transparent;
+}
+.compact .destList button {
+  flex: none;
+  flex-direction: row;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+@media (max-width: 360px) {
+  .destList button {
+    letter-spacing: -0.25px;
+  }
+  .destList {
+    margin-inline: -6px;
+  }
+}
+
+.picks button small {
+  margin: 0;
+  align-self: flex-start;
+}
+.picks button b {
+  color: white;
+  font-weight: 800;
+}
+@media (max-width: 500px) {
+  .kitePick i {
+    top: 28%;
+  }
+  .picks button small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .picks button {
+    padding: 10px;
+  }
+  .picks button b {
+    font-size: 16px;
+  }
+}

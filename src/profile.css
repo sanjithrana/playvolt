@@ -1,0 +1,535 @@
+.pvProfile {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 20px 64px;
+  color: #f3f5fc;
+}
+
+.pvProfBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.pvProfPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #171a24;
+  border: 1px solid #ffffff1c;
+  color: #e6ebfa;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pvProfPill:hover {
+  background: #232838;
+  border-color: #ffffff38;
+}
+.pvProfPill.active {
+  background: #48eed11e;
+  border-color: #48eed188;
+  color: #6df9e0;
+}
+
+.pvProfShareWrap {
+  position: relative;
+}
+.pvProfTip {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 240px;
+  background: #0d8bff;
+  color: #fff;
+  padding: 10px 30px 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 500;
+  box-shadow: 0 12px 32px #00000066;
+  z-index: 15;
+}
+.pvProfTip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  width: 12px;
+  height: 12px;
+  background: #0d8bff;
+  transform: rotate(45deg);
+}
+.pvProfTip button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  padding: 2px;
+  opacity: 0.85;
+}
+
+.pvProfHero {
+  text-align: center;
+  padding: 12px 0 26px;
+}
+.pvProfAvatar {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f4d019, #e5aa09);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 14px 36px #00000055, 0 0 0 4px #ffffff10;
+}
+.pvProfHero h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.pvProfHandle {
+  margin-top: 4px;
+  color: #9ba5bf;
+  font-size: 14px;
+}
+.pvProfBio {
+  margin: 8px auto 0;
+  max-width: 480px;
+  color: #c2cbe0;
+  font-size: 13.5px;
+}
+
+.pvProfEditCard {
+  max-width: 520px;
+  margin: 0 auto 22px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #141720;
+  border: 1px solid #ffffff1c;
+  display: grid;
+  gap: 10px;
+}
+.pvProfEditCard label {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #b4bed9;
+}
+.pvProfEditCard input,
+.pvProfEditCard textarea {
+  background: #0d0f16;
+  border: 1px solid #ffffff1f;
+  border-radius: 10px;
+  color: #fff;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.pvProfEditActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pvProfStats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #141720;
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  padding: 18px 12px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .pvProfStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+.pvProfStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+}
+.pvProfStat strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+.pvProfStat small {
+  color: #8f99b3;
+  font-size: 12px;
+  margin: 0;
+}
+
+.pvProfSecHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 12px;
+}
+.pvProfSecHead h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #eef2ff;
+}
+
+.pvShowcase {
+  background: #161922;
+  border: 1px solid #ffffff14;
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.pvShowcaseEmpty .pvShowDeck {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 14px;
+  height: 98px;
+  position: relative;
+}
+.pvShowcaseEmpty .pvShowThumb {
+  width: 120px;
+  height: 76px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #2b3144;
+  box-shadow: 0 12px 28px #00000066;
+}
+.pvShowcaseEmpty .pvShowThumb.left {
+  transform: rotate(-9deg) translateX(22px) scale(0.86);
+  opacity: 0.65;
+}
+.pvShowcaseEmpty .pvShowThumb.right {
+  transform: rotate(9deg) translateX(-22px) scale(0.86);
+  opacity: 0.65;
+}
+.pvShowcaseEmpty .pvShowThumb.mid {
+  position: relative;
+  z-index: 2;
+  width: 146px;
+  height: 92px;
+  border-color: #48eed188;
+}
+.pvShowcaseEmpty p {
+  margin: 0 0 12px;
+  color: #9ba5bf;
+  font-size: 13.5px;
+}
+.pvWhiteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f1219;
+  border: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pvWhiteBtn:hover {
+  background: #e6ebfa;
+}
+
+.pvShowcaseLive {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+  padding: 18px;
+}
+@media (max-width: 640px) {
+  .pvShowcaseLive {
+    grid-template-columns: 1fr;
+  }
+}
+.pvShowcaseLive img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.pvShowcaseLive h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.pvShowcaseLive p {
+  margin: 0 0 12px;
+  color: #a6b0ca;
+  font-size: 13.5px;
+}
+.pvShowPicker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  text-align: left;
+}
+.pvShowPick {
+  background: #10131b;
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  color: #fff;
+  text-align: left;
+}
+.pvShowPick:hover {
+  border-color: #48eed188;
+}
+.pvShowPick img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.pvShowPick small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pvHeatTabs {
+  display: flex;
+  gap: 4px;
+  background: #11141d;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid #ffffff14;
+}
+.pvHeatTabs button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: 0;
+  color: #8f99b3;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pvHeatTabs button[aria-pressed="true"] {
+  background: #23283a;
+  color: #fff;
+}
+
+.pvHeatCard {
+  background: #141720;
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  padding: 18px;
+  overflow-x: auto;
+}
+.pvHeatGrid {
+  display: grid;
+  grid-template-columns: repeat(52, minmax(0, 1fr));
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  width: 100%;
+}
+.pvDot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: #262933;
+}
+.pvDot.l1 {
+  background: #0d4b7a;
+}
+.pvDot.l2 {
+  background: #1374c4;
+}
+.pvDot.l3 {
+  background: #2fa5ff;
+}
+.pvDot.l4 {
+  background: #7ad3ff;
+  box-shadow: 0 0 8px #2fa5ff66;
+}
+.pvHeatMonths {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  color: #7c86a1;
+  font-size: 11.5px;
+}
+
+.pvProfGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+@media (max-width: 780px) {
+  .pvProfGrid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pvProfCard {
+  background: #141720;
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  padding: 18px;
+}
+.pvProfCard h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f3f6ff;
+}
+.pvBarList {
+  display: grid;
+  gap: 10px;
+}
+.pvBarRow {
+  display: grid;
+  gap: 4px;
+}
+.pvBarMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #c8d2eb;
+}
+.pvBarMeta span:last-child {
+  color: #8f99b3;
+}
+.pvBarTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: #232838;
+  overflow: hidden;
+}
+.pvBarTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2fa5ff, #48eed1);
+}
+
+.pvEarnGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pvEarnBox {
+  background: #10131b;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  padding: 10px;
+}
+.pvEarnBox strong {
+  display: block;
+  font-size: 19px;
+  color: #48eed1;
+}
+.pvEarnBox small {
+  font-size: 11.5px;
+  color: #8f99b3;
+}
+
+.pvBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pvBadgeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #1b2030;
+  border: 1px solid #ffffff18;
+  font-size: 12px;
+  color: #e6ebfa;
+}
+.pvBadgeChip b {
+  color: #ffd166;
+}
+.pvRefRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #0d1018;
+  border: 1px solid #ffffff14;
+  font-size: 12px;
+  color: #b4bed9;
+}
+.pvRefRow code {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #6df9e0;
+}
+.pvRecentStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.pvRecentCard {
+  background: #10131b;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  color: #fff;
+  text-align: left;
+}
+.pvRecentCard img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.pvRecentCard small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

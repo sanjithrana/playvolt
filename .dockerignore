@@ -1,0 +1,13 @@
+*
+!package*.json
+!vite.config.mjs
+!index.html
+!src/
+!src/**
+!server/
+!server/**
+!ops/
+!ops/**
+!public/
+!public/**
+!Dockerfile

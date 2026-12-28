@@ -1,0 +1,36 @@
+name = "playvolt"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Smart Placement runs Pages Functions close to your primary D1 database
+[placement]
+mode = "smart"
+
+# Observability logs for production monitoring (Cloudflare Dashboard -> Observability)
+[observability]
+enabled = true
+
+# Optional: Uncomment after running:
+#   npx wrangler d1 create playvolt-db
+#   npx wrangler d1 execute playvolt-db --remote --file=./schema.sql
+#   npx wrangler d1 execute playvolt-db --remote --file=./seed-d1.sql
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "playvolt-db"
+# database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Optional: Uncomment after running:
+#   npx wrangler r2 bucket create playvolt-builds
+# (Stores developer-uploaded ZIP/HTML builds & media outside D1/Pages limits)
+#
+# [[r2_buckets]]
+# binding = "BUILDS"
+# bucket_name = "playvolt-builds"
+
+# Secrets (never commit values to git):
+#   npx wrangler pages secret put OWNER_SETUP_KEY --project-name=playvolt
+#
+# Non-secret environment variables:
+# [vars]
+# PUBLIC_ORIGIN = "https://playvolt.example.com"

@@ -1,0 +1,66 @@
+name: playvolt
+x-runtime: &runtime
+  image: playvolt:local
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=256m,mode=1777"]
+  logging:
+    driver: local
+    options: {max-size: "10m", max-file: "3"}
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["127.0.0.1:5183:5183"]
+    volumes: ["./ops/Caddyfile.local:/etc/caddy/Caddyfile:ro"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5183/ready"]
+      interval: 15s
+      start_period: 15s
+  app:
+    <<: *runtime
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    environment:
+      PV_AD_ADINPLAY: ${PV_AD_ADINPLAY:-}
+      PV_AD_PLAYWIRE: ${PV_AD_PLAYWIRE:-}
+      PV_AD_GAMEDISTRIBUTION: ${PV_AD_GAMEDISTRIBUTION:-}
+      PV_AD_GAMEMONETIZE: ${PV_AD_GAMEMONETIZE:-}
+      PV_AD_ADSTERRA: ${PV_AD_ADSTERRA:-}
+      PV_AD_MONETAG: ${PV_AD_MONETAG:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      PV_AI_URL: ${PV_AI_URL:-}
+      PV_AI_KEY: ${PV_AI_KEY:-}
+      PV_AI_MODEL: ${PV_AI_MODEL:-}
+      PV_MONTH_INR: ${PV_MONTH_INR:-99}
+      CUELINKS_API_KEY: ${CUELINKS_API_KEY:-}
+      PV_COUPON_SYNC_HOURS: ${PV_COUPON_SYNC_HOURS:-}
+    volumes:
+      - data:/data
+      - ./data/media.sqlite:/app/data/media.sqlite:ro
+      - type: bind
+        source: ${PV_SEED:-./PlayVolt-curated.sqlite}
+        target: /seed/catalog.sqlite
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD","node","-e","const h=process.env.PUBLIC_ORIGIN?new URL(process.env.PUBLIC_ORIGIN).host:'127.0.0.1:5183'; require('http').get('http://127.0.0.1:5183/api/health',{headers:{Host:h}},r=>process.exit(r.statusCode===200?0:1))"]
+      interval: 30s
+      timeout: 6s
+      start_period: 120s
+      retries: 3
+  backup:
+    <<: *runtime
+    profiles: [maintenance]
+    volumes: [data:/data, "./backups:/export", "./ops/backup.mjs:/app/ops/backup.mjs:ro"]
+    environment:
+      BACKUP_EXPORT: /export
+    command: ["node","ops/backup.mjs"]
+volumes:
+  data:

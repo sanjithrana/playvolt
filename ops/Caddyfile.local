@@ -1,0 +1,7 @@
+:5183 {
+  encode zstd gzip
+  respond /ready "ok"
+  reverse_proxy app:5183 {
+    header_up X-Real-IP {remote_host}
+  }
+}

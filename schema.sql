@@ -1,0 +1,230 @@
+-- PlayVolt Production Database Schema (Cloudflare D1 / SQLite)
+-- Game binary assets & covers live on Cloudflare Pages CDN / R2 (NOT inside D1).
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  studio TEXT NOT NULL,
+  salt TEXT NOT NULL,
+  hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'player' CHECK (role IN ('player', 'developer', 'owner')),
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  uid INTEGER NOT NULL,
+  expires INTEGER NOT NULL,
+  FOREIGN KEY (uid) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_uid ON sessions(uid);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires);
+
+CREATE TABLE IF NOT EXISTS games (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  uid INTEGER NOT NULL DEFAULT 0,
+  live INTEGER,
+  featured INTEGER NOT NULL DEFAULT 0,
+  plays INTEGER NOT NULL DEFAULT 0,
+  sponsor TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_games_live ON games(live);
+CREATE INDEX IF NOT EXISTS idx_games_featured ON games(featured DESC, plays DESC);
+
+CREATE TABLE IF NOT EXISTS builds (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  gid INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  genre TEXT NOT NULL,
+  details TEXT NOT NULL,
+  cover TEXT NOT NULL,
+  code TEXT UNIQUE NOT NULL,
+  status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Live', 'Archived', 'Hidden', 'Changes requested')),
+  note TEXT NOT NULL DEFAULT '',
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (gid) REFERENCES games(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_builds_gid ON builds(gid);
+CREATE INDEX IF NOT EXISTS idx_builds_status ON builds(status);
+CREATE INDEX IF NOT EXISTS idx_builds_genre ON builds(genre);
+
+CREATE TABLE IF NOT EXISTS launch (
+  code TEXT PRIMARY KEY,
+  stage TEXT NOT NULL DEFAULT 'Full',
+  engine TEXT NOT NULL DEFAULT 'HTML5',
+  controls TEXT NOT NULL DEFAULT '',
+  devices TEXT NOT NULL DEFAULT 'Desktop, tablet and phone',
+  initial INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS game_meta (
+  gid INTEGER PRIMARY KEY,
+  orientation TEXT NOT NULL DEFAULT 'Landscape',
+  width INTEGER NOT NULL DEFAULT 1280,
+  height INTEGER NOT NULL DEFAULT 720,
+  languages TEXT NOT NULL DEFAULT 'en',
+  child_friendly INTEGER NOT NULL DEFAULT 1,
+  no_blood INTEGER NOT NULL DEFAULT 1,
+  exclusive INTEGER NOT NULL DEFAULT 0,
+  has_iap INTEGER NOT NULL DEFAULT 0,
+  multiplayer INTEGER NOT NULL DEFAULT 0,
+  collection TEXT NOT NULL DEFAULT '',
+  age_rating TEXT NOT NULL DEFAULT 'Everyone',
+  extra_tags TEXT NOT NULL DEFAULT '',
+  FOREIGN KEY (gid) REFERENCES games(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_meta_collection ON game_meta(collection);
+CREATE INDEX IF NOT EXISTS idx_meta_safe ON game_meta(child_friendly, no_blood);
+
+CREATE TABLE IF NOT EXISTS game_credits (
+  gid INTEGER PRIMARY KEY,
+  source TEXT NOT NULL DEFAULT 'PlayVolt Originals',
+  author TEXT NOT NULL DEFAULT 'PlayVolt',
+  license TEXT NOT NULL DEFAULT 'Proprietary',
+  repo_url TEXT NOT NULL DEFAULT '',
+  copyright_notice TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  FOREIGN KEY (gid) REFERENCES games(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  share INTEGER NOT NULL DEFAULT 70,
+  ads INTEGER NOT NULL DEFAULT 0,
+  uploads INTEGER NOT NULL DEFAULT 1
+);
+INSERT OR IGNORE INTO settings(id, share, ads, uploads) VALUES (1, 70, 0, 1);
+
+CREATE TABLE IF NOT EXISTS rules (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  days INTEGER NOT NULL DEFAULT 7,
+  players INTEGER NOT NULL DEFAULT 500,
+  score INTEGER NOT NULL DEFAULT 16
+);
+INSERT OR IGNORE INTO rules(id, days, players, score) VALUES (1, 7, 500, 16);
+
+CREATE TABLE IF NOT EXISTS dailyplays (
+  day TEXT NOT NULL,
+  g INTEGER NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, g)
+);
+CREATE INDEX IF NOT EXISTS idx_dailyplays_day ON dailyplays(day);
+
+CREATE TABLE IF NOT EXISTS votes (
+  g INTEGER NOT NULL,
+  u INTEGER NOT NULL,
+  v INTEGER NOT NULL CHECK (v IN (-1, 0, 1)),
+  PRIMARY KEY (g, u)
+);
+
+CREATE TABLE IF NOT EXISTS ratings (
+  gid INTEGER NOT NULL,
+  visitor TEXT NOT NULL,
+  stars INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  PRIMARY KEY (gid, visitor)
+);
+CREATE INDEX IF NOT EXISTS idx_ratings_gid ON ratings(gid);
+
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  g INTEGER NOT NULL,
+  u INTEGER NOT NULL,
+  body TEXT NOT NULL,
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_comments_g ON comments(g, id DESC);
+
+CREATE TABLE IF NOT EXISTS wallets (
+  uid INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  info TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS licenses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  uid INTEGER NOT NULL,
+  titles TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  brief TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'Pending',
+  reply TEXT NOT NULL DEFAULT '',
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS affiliates (
+  sid TEXT PRIMARY KEY,
+  uid INTEGER NOT NULL,
+  site_name TEXT NOT NULL,
+  domain TEXT NOT NULL,
+  traffic TEXT NOT NULL DEFAULT 'Under 50k/mo',
+  views INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  plays INTEGER NOT NULL DEFAULT 0,
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_affiliates_uid ON affiliates(uid);
+
+CREATE TABLE IF NOT EXISTS whitelabels (
+  slug TEXT PRIMARY KEY,
+  uid INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  tagline TEXT NOT NULL DEFAULT '',
+  accent TEXT NOT NULL DEFAULT '#48eed1',
+  locale TEXT NOT NULL DEFAULT 'en',
+  child_only INTEGER NOT NULL DEFAULT 0,
+  no_blood INTEGER NOT NULL DEFAULT 0,
+  show_ads INTEGER NOT NULL DEFAULT 1,
+  categories TEXT NOT NULL DEFAULT '',
+  sid TEXT NOT NULL DEFAULT '',
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_whitelabels_uid ON whitelabels(uid);
+
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  gid INTEGER NOT NULL,
+  uid INTEGER,
+  reason TEXT NOT NULL,
+  details TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open', 'Resolved', 'Dismissed')),
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status, id DESC);
+
+CREATE TABLE IF NOT EXISTS metrics (
+  gid INTEGER PRIMARY KEY,
+  views INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  sessions INTEGER NOT NULL DEFAULT 0,
+  seconds INTEGER NOT NULL DEFAULT 0,
+  errors INTEGER NOT NULL DEFAULT 0,
+  loads INTEGER NOT NULL DEFAULT 0,
+  ms INTEGER NOT NULL DEFAULT 0,
+  loaded INTEGER NOT NULL DEFAULT 0,
+  started INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS income (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  gid INTEGER NOT NULL,
+  gross INTEGER NOT NULL,
+  share INTEGER NOT NULL,
+  earned INTEGER NOT NULL,
+  reference TEXT NOT NULL,
+  created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS paid (
+  receipt INTEGER PRIMARY KEY,
+  ref TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  bucket TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  reset_at INTEGER NOT NULL
+);

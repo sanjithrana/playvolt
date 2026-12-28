@@ -1,0 +1,625 @@
+/* Shared navigation and content surfaces */
+body:has(main, .pvPlayerStage) {
+  --paper: #fbfbf8;
+  --ink: #14211f;
+  --sea: #00765c;
+}
+body header,
+body nav.rail,
+body nav.show {
+  background: #fff;
+  color: #15221f;
+  border-color: #dfe5df;
+  box-shadow: none;
+}
+body header .brand,
+body header .random,
+body header .studioLink {
+  color: #15221f;
+}
+body header .brand b,
+body header .brand svg,
+body header .random svg,
+body header .prefButton,
+body nav.rail button,
+body nav.show button {
+  color: #04765e;
+}
+body header label,
+body header .prefButton {
+  background: #f1f4f2;
+  color: #30463f;
+  border-color: #dce3de;
+}
+body header label input,
+body header label input::placeholder {
+  color: #54645d;
+}
+body nav button.active,
+body nav button:hover {
+  color: #005f49;
+  background: #e0f5e9;
+}
+body header button {
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+body main .destList {
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  gap: 21px;
+  scrollbar-width: thin;
+  background: none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #8d9d9738;
+  padding: 0 0 9px;
+}
+body main .destList button {
+  flex: none;
+  flex-direction: row;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 9px 1px;
+  border-radius: 0;
+}
+body main .destList button svg {
+  display: none;
+}
+body
+  main:is(
+    .editionHome,
+    .editionGames,
+    :has(.comicShelf, .readingRoom, .directoryGrid)
+  ) {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+body
+  main:is(
+    .editionHome,
+    .editionGames,
+    :has(.comicShelf, .readingRoom, .directoryGrid)
+  )
+  :is(.destList, .destMore)
+  button {
+  color: #465850;
+}
+body main .destList button:is([aria-current], :hover) {
+  box-shadow: inset 0 -3px #0cbc88;
+  background: transparent;
+}
+body
+  main:is(
+    .editionHome,
+    .editionGames,
+    :has(.comicShelf, .readingRoom, .directoryGrid)
+  )
+  .destList
+  button:is([aria-current], :hover) {
+  color: #00765c;
+}
+body .homeSpotlight .hero,
+body .picks button {
+  color: white;
+  border-radius: 16px;
+}
+body .homeSpotlight .hero {
+  height: 100%;
+  min-height: 300px;
+  background-position: center;
+}
+body .homeSpotlight .hero h1 {
+  line-height: 1;
+  letter-spacing: -0.015em;
+  max-width: 76%;
+}
+body .picks b {
+  color: white;
+}
+body .homeBrowseRow {
+  flex-wrap: nowrap;
+  overflow: auto;
+  scrollbar-width: none;
+  gap: 8px;
+}
+body .homeBrowseRow > * {
+  flex-shrink: 0;
+}
+body .homeBrowseRow strong {
+  color: #43554e;
+  font-size: 11px;
+}
+body .homeBrowseRow button,
+body .findbar .chips :is(button, select) {
+  color: #23392f;
+  background: #edf0ed;
+  border: 0;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+body .findbar .chips b {
+  color: var(--sea);
+}
+body .homeBrowseRow button:hover,
+body .findbar .chips button:is(:hover, [aria-pressed="true"]) {
+  background: #12211c;
+  color: #fff;
+}
+body .findbar {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+body main .shelfTitleBtn,
+body main .shelf h2 .shelfTitleBtn {
+  margin-left: 0;
+  margin-right: auto;
+  color: var(--ink);
+  font-size: clamp(21px, 2vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+body main .shelf h2 button {
+  color: var(--sea);
+}
+body .editionGames .grid .release,
+body .editionGames .grid .release b {
+  color: #19251f;
+}
+body .editionGames .grid .release {
+  color: #58665e;
+  line-height: 1.55;
+}
+body .editionGames .grid .release b {
+  font-size: 16px;
+}
+body .grid .card {
+  color: white;
+}
+body .editionGames .grid .card > span {
+  opacity: 0;
+}
+body .editionGames .grid .card:is(:focus-visible, :hover) > span {
+  opacity: 1;
+}
+body .gameIntro h1,
+body .world.readingRoom h1,
+body .world:has(.directoryGrid) h1 {
+  color: #10201a;
+  font:
+    800 clamp(32px, 4vw, 52px)/1.06 "Outfit Variable",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.04em;
+  text-shadow: none;
+  margin: 8px 0 18px;
+}
+.gameIntro {
+  margin-top: 26px;
+}
+.gameIntro small {
+  color: #00765c;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+body .world:is(.readingRoom, :has(.directoryGrid)) {
+  color: var(--ink);
+}
+body
+  .world:is(.readingRoom, :has(.directoryGrid))
+  > .tools
+  :is(input, button, select) {
+  background: #ecf0ed;
+  color: var(--ink);
+  border-radius: 22px;
+}
+body
+  .world:is(.readingRoom, :has(.directoryGrid))
+  > .tools
+  button:is(:hover, [aria-pressed="true"]) {
+  background: #18231d;
+  color: #fff;
+}
+body .world.readingRoom p,
+body .world:has(.directoryGrid) > p {
+  color: #41574b;
+}
+body .world.readingRoom article {
+  padding: clamp(15px, 3vw, 44px);
+  background: #fffefa;
+  border: 1px solid #e4e1d7;
+  border-radius: 14px;
+  color: #27221f;
+}
+body .world.readingRoom .folio {
+  width: min(70%, 325px);
+  margin: 24px auto;
+}
+body .readingRoom:has(audio) {
+  text-align: center;
+}
+body .readingRoom audio {
+  max-width: 640px;
+}
+body .directoryGrid article {
+  background: #152d29;
+  border-radius: 16px;
+  color: #fff;
+}
+.directoryGrid .folio {
+  width: 65%;
+  margin: 0 auto 20px;
+}
+.folio {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3/4;
+  width: 100%;
+  border-radius: 5px 12px 12px 5px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow:
+    0 7px 14px #172f2419,
+    0 2px 4px #15271c22;
+  color: #fff9df;
+}
+.folio svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.folio:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0005,
+    transparent 3%,
+    #fff2 4%,
+    #0002 5%,
+    transparent 7%
+  );
+}
+.folioTitle,
+.folioAuthor {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-family: Georgia, serif;
+  font-weight: 600;
+  text-shadow: 0 2px 6px #0005;
+  text-wrap: balance;
+}
+.folioTitle {
+  top: 14%;
+}
+.folioAuthor {
+  bottom: 7%;
+  font:
+    650 5cqw/1.12 "Outfit Variable",
+    sans-serif;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.folio.audible {
+  border-radius: 14px;
+}
+.folio.audible:after {
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0 1.1cqw,
+    transparent 1.1cqw 2.4cqw
+  );
+  inset: 78% 35% 16%;
+  clip-path: polygon(
+    0 45%,
+    10% 20%,
+    20% 40%,
+    30% 10%,
+    40% 35%,
+    50% 0,
+    60% 30%,
+    70% 10%,
+    80% 42%,
+    90% 20%,
+    100% 45%,
+    100% 55%,
+    90% 80%,
+    80% 58%,
+    70% 90%,
+    60% 70%,
+    50% 100%,
+    40% 65%,
+    30% 90%,
+    20% 60%,
+    10% 80%,
+    0 55%
+  );
+}
+.bookShelf .saveEpisode {
+  top: 6px;
+  right: 6px;
+  padding: 6px;
+}
+.newShelf {
+  margin: 34px 0;
+}
+.newShelf h2 {
+  font-size: clamp(21px, 2vw, 30px);
+  letter-spacing: -0.03em;
+}
+.newShelf > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+.newShelf button {
+  display: block;
+  padding: 0;
+  text-align: left;
+}
+.newShelf small {
+  display: block;
+  margin-top: 10px;
+  font-weight: 650;
+  color: #426154;
+}
+@media (max-width: 820px) {
+  .newShelf > div {
+    display: flex;
+    overflow: auto;
+    padding: 8px 0;
+    scrollbar-width: none;
+  }
+  .newShelf button {
+    flex: 0 0 32%;
+  }
+  .homeSpotlight .hero {
+    min-height: 245px !important;
+  }
+  .homeBrowseRow strong {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes liftIn {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .shelfGrid article,
+  .newShelf,
+  .editionGames .grid article,
+  .directoryGrid article,
+  .readingRoom,
+  .homeSpotlight,
+  .destPage,
+  .shop,
+  .world > .feature {
+    animation: liftIn 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .shelfGrid article:nth-child(5n + 2),
+  .editionGames .grid article:nth-child(5n + 2) {
+    animation-delay: 40ms;
+  }
+  .shelfGrid article:nth-child(5n + 3),
+  .editionGames .grid article:nth-child(5n + 3) {
+    animation-delay: 80ms;
+  }
+  .folio,
+  .picks button,
+  .destList button,
+  .homeBrowseRow button,
+  .shelfModes button {
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease,
+      background 0.22s ease;
+  }
+  @media (hover: hover) {
+    button:hover > .folio,
+    .picks button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 24px #152c262b;
+    }
+  }
+}
+body main .shelfTitleBtn,
+body main .shelf h2 .shelfTitleBtn {
+  color: #14211f !important;
+}
+body main .shelfTitleBtn:hover {
+  color: #00765c !important;
+}
+.gameIntro ~ .shelf:first-of-type h2 .shelfTitleBtn {
+  display: none;
+}
+.editionGames .gameIntro ~ .shelf h2 .shelfTitleBtn {
+  display: none;
+}
+body .editionGames .gameIntro ~ .shelf h2 {
+  margin: 0 0 12px;
+}
+body main .directoryGrid article .folio {
+  margin-bottom: 16px;
+}
+body header .random {
+  white-space: nowrap;
+}
+body .folioTitle {
+  top: 16%;
+}
+@media (max-width: 700px) {
+  body main .destList {
+    scrollbar-width: none;
+  }
+}
+body:has(.gameLayout:not(.theater)) {
+  background: #fbfbf8;
+}
+body:has(.gameLayout:not(.theater)):before {
+  opacity: 0;
+}
+body .gameLayout:not(.theater) .destList {
+  min-width: 0;
+  justify-content: flex-start;
+  overflow-x: auto;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #dfe5df;
+  border-radius: 0;
+}
+body .gameLayout:not(.theater) .destinations {
+  min-width: 0;
+}
+body .gameLayout:not(.theater) .destList button {
+  color: #154336;
+  flex-shrink: 0;
+}
+body .gameLayout:not(.theater) .destList button svg {
+  color: #008568;
+}
+body .gameLayout:not(.theater) :is(.leftNext, .rightRail) {
+  color: #172c24;
+  background: #f1f4ef;
+  border-radius: 16px;
+}
+body .leftNext {
+  padding: 10px;
+}
+body
+  .gameLayout
+  :is(.leftNext, .rightRail)
+  :is(h2, .nextGrid button, .adCaption) {
+  color: #193129;
+}
+body .gameLayout .leftSlot > .adbox .adCaption {
+  color: #344f45;
+}
+body .gameLayout .player,
+body .gameLayout .gameInfo {
+  border: 1px solid #253a35;
+  box-shadow: 0 10px 30px #18281f14;
+}
+body main:has(.shop, .world, .destPage, .hub, .workspace) {
+  background: #fbfbf8;
+  min-height: 100vh;
+}
+body
+  main:has(.shop, .world, .destPage, .hub, .workspace)
+  :is(.destList, .destMore)
+  button {
+  color: #30483b;
+}
+body
+  main
+  :is(
+    .hub,
+    .workspace,
+    .destPage,
+    .world:not(.readingRoom):not(:has(.directoryGrid))
+  ) {
+  background: #112722;
+  padding: clamp(16px, 2vw, 30px);
+  border-radius: 20px;
+  color: white;
+}
+body
+  main
+  :is(.hub, .workspace, .destPage, .shop, .world)
+  :is(.feature, .shopHero, .quest) {
+  background:
+    radial-gradient(ellipse at 85% 10%, #227c68, transparent 60%),
+    linear-gradient(125deg, #132429, #174c48);
+}
+body main :is(.hub, .workspace, .destPage, .shop, .world) h1 {
+  font:
+    750 clamp(26px, 3vw, 44px)/1.12 "Outfit Variable",
+    sans-serif;
+  text-shadow: none;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+body .shop .shopPanel {
+  background: white;
+  border-color: #dde5df;
+  color: #18241d;
+}
+body .shop .shopPanel p,
+body .shop .shopPanel small {
+  color: #446254;
+}
+body .shop .shopPanel b {
+  color: #087155;
+}
+body .shop :is(button, a, input, select) {
+  border-radius: 24px;
+}
+body .shop .shopPanel .claim {
+  background: #10654d;
+  color: white;
+}
+body .shop .shopRow button[aria-pressed="true"] {
+  background: #087659;
+  color: white;
+}
+body .readingRoom:has(audio) .folio {
+  width: min(65%, 260px);
+}
+body .readingRoom:has(audio) h1 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+body .readingRoom audio {
+  display: block;
+  margin: 20px auto;
+}
+body header .prefs,
+body header .rpop {
+  color: #fff;
+}
+body.still
+  :is(
+    .shelfGrid article,
+    .newShelf,
+    .readingRoom,
+    .homeSpotlight,
+    .editionGames article,
+    .directoryGrid article,
+    .destPage,
+    .shop,
+    .feature
+  ) {
+  animation: none;
+}
+body.still .folio {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body *,
+  body *::before,
+  body *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

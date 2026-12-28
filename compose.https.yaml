@@ -1,0 +1,23 @@
+services:
+  app:
+    environment:
+      PUBLIC_ORIGIN: https://${PV_DOMAIN:?Set PV_DOMAIN to the public hostname}
+      TRUST_PROXY: "1"
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PV_DOMAIN: ${PV_DOMAIN:?Set PV_DOMAIN to the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - config:/config
+volumes:
+  certs:
+  config:

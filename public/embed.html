@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PlayVolt Embed Player</title>
+<style>
+  *{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;background:#080f19;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}
+  iframe{width:100%;height:100%;border:0;display:block}
+  .badge{position:fixed;right:10px;bottom:10px;background:#101322cc;color:#e7ecff;border:1px solid #ffffff24;padding:6px 12px;border-radius:999px;font-size:12px;text-decoration:none;backdrop-filter:blur(6px);z-index:10;opacity:.85}
+  .badge:hover{opacity:1;border-color:#54efd4}
+  .msg{display:grid;place-items:center;height:100%;color:#b7c5e3}
+</style>
+</head>
+<body>
+<div id="app" class="msg">Loading game…</div>
+<script>
+(async function(){
+  const p=new URLSearchParams(location.search);
+  const id=Number(p.get("id")||0);
+  const sid=p.get("sid")||"";
+  const lang=p.get("lang")||p.get("locale")||"en";
+  try{
+    const res=await fetch("/catalog.json");
+    const {games}=await res.json();
+    const g=games.find(x=>x.id===id);
+    if(!g){document.getElementById("app").textContent="Game not found.";return;}
+    document.title=g.title+" — PlayVolt";
+    const isNative=g.code.startsWith("native");
+    const src=isNative?"/#embed/"+g.id+"?locale="+encodeURIComponent(lang):"/play/"+g.code+"/index.html";
+    document.getElementById("app").outerHTML='<iframe id="f" title="'+g.title.replace(/"/g,"")+'" src="'+src+'" sandbox="allow-scripts" allowfullscreen allow="autoplay; fullscreen; gamepad"></iframe><a class="badge" href="/#game/'+g.id+(sid?"?sid="+encodeURIComponent(sid):"")+'" target="_blank" rel="noopener noreferrer">Play on PlayVolt ↗</a>';
+    if(!isNative){
+      const f=document.getElementById("f");
+      const ch=new MessageChannel();
+      ch.port1.onmessage=ev=>{const d=ev.data||{},r=ev.ports&&ev.ports[0];if(!r)return;try{const k="pv-emb-"+g.id;let v=null;if(d.type==="lang")v=lang;else if(d.type==="preview")v=false;else if(d.type==="load")v=JSON.parse(localStorage.getItem(k)||"null");else if(d.type==="save"){localStorage.setItem(k,JSON.stringify(d.value));v=true;}else if(d.type==="best"){const b=Math.max(Number(localStorage.getItem(k+"s")||0),Number(d.value)||0);localStorage.setItem(k+"s",String(b));v=b;}else if(d.type==="ad")v={shown:true,rewarded:d.value==="rewarded"};else v=true;r.postMessage({result:v});}catch{r.postMessage({error:"err"})}finally{r.close();}};
+      f.addEventListener("load",()=>{try{f.contentWindow.postMessage("PlayVolt:connect","*",[ch.port2]);}catch{}});
+    }
+  }catch{document.getElementById("app").textContent="Unable to load game.";}
+})();
+</script>
+</body>
+</html>

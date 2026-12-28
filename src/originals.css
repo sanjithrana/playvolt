@@ -1,0 +1,126 @@
+.original {
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 22px 8px;
+  min-height: 410px;
+  user-select: none;
+}
+.original strong {
+  font-size: 19px;
+  color: #cdff83;
+}
+.original button {
+  background: #373054;
+  border: 1px solid #8171a3;
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-weight: 600;
+}
+.original button:hover,
+.original .selected {
+  background: #623db6;
+  color: white;
+  border-color: #d7ff92;
+}
+.original small {
+  margin: auto;
+}
+.choices,
+.plots,
+.flasks {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.fruit,
+.mine {
+  display: grid;
+  width: min(67vw, 45vh, 375px);
+  gap: 5px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.mine {
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  width: min(80vw, 47vh, 410px);
+}
+.fruit div,
+.mine div {
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  border-radius: 10px;
+  font-size: clamp(20px, 4vw, 35px);
+}
+.mine div {
+  background: #483f598c;
+  font-size: min(5.7vw, 3vh, 25px);
+  border-radius: 4px;
+}
+.fruit small,
+.road small {
+  font-size: 11px;
+}
+.flasks {
+  width: min(100%, 560px);
+  flex-wrap: wrap;
+  gap: 35px 12px;
+  padding: 35px 0;
+}
+.flasks button {
+  width: min(9vw, 48px);
+  height: min(28vw, 155px);
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 3px;
+  justify-content: flex-start;
+  gap: 2px;
+  border-radius: 5px 5px 26px 26px;
+  overflow: hidden;
+  background: #bddfff20;
+  border: 2px solid #dad8ff;
+}
+.flasks i {
+  width: 100%;
+  height: 24%;
+  box-shadow: inset 4px 0 3px #ffffff50;
+}
+.flasks .selected {
+  transform: translateY(-18px);
+}
+.lanes {
+  width: min(94%, 620px);
+}
+.plots {
+  justify-content: space-around;
+}
+.plots button {
+  padding: 4px;
+  width: 19%;
+}
+.road {
+  position: relative;
+  text-align: left;
+  background: #93735380;
+  margin: 6px 0 11px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 8px;
+}
+.road span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.road small {
+  background: #201736;
+  padding: 2px;
+  border-radius: 4px;
+}
+.original button {
+  touch-action: manipulation;
+}

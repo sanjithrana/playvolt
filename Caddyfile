@@ -1,0 +1,9 @@
+{$PV_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 355MB
+    }
+    reverse_proxy app:5183 {
+        header_up X-Real-IP {remote_host}
+    }
+}
