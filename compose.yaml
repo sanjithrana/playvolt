@@ -43,6 +43,7 @@ services:
       PV_COUPON_SYNC_HOURS: ${PV_COUPON_SYNC_HOURS:-}
     volumes:
       - data:/data
+      - ./data/feed.sqlite:/app/data/feed.sqlite:ro
       - ./data/media.sqlite:/app/data/media.sqlite:ro
       - type: bind
         source: ${PV_SEED:-./PlayVolt-curated.sqlite}

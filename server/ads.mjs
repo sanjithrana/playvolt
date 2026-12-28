@@ -18,6 +18,7 @@ export function setupAds(db,check){
     db.exec("ALTER TABLE income ADD COLUMN traffic TEXT DEFAULT 'platform'");
   function read(){
     const config=JSON.parse(db.prepare("SELECT config FROM ad_config WHERE id=1").get().config);
+    config.providers.find(p=>p.key==="monetag").id ||= "12587114";
     const gm=config.providers[6];
     gm.options ||= structuredClone(gmDefaults);
     gm.formats=["interstitial","rewarded"];

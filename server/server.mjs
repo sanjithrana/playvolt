@@ -27,7 +27,9 @@ const db = new DatabaseSync(dir + "/portal.db"),
   key = () => randomBytes(24).toString("hex"),
   tokenFile = dir + "/owner-key.txt";
 import { installMedia } from "./media.mjs";
+import {installFeed} from "./feed.mjs";
 installMedia(db);
+const feed=installFeed(db);
 const run = (sql, ...a) => db.prepare(sql).run(...a),
   one = (sql, ...a) => db.prepare(sql).get(...a),
   all = (sql, ...a) => db.prepare(sql).all(...a);
@@ -447,6 +449,7 @@ const server = http.createServer(async (req, res) => {
     );
     const parsedUrl = new URL(req.url, origin);
     const path = decodeURIComponent(parsedUrl.pathname);
+    if(path==="/api/arcade" && req.method==="GET")return send(feed(parsedUrl.searchParams));
     const poster = path.match(/^\/api\/poster\/(\d+)$/);
     if (poster && req.method === "GET") {
       const part = one(
@@ -642,7 +645,7 @@ const server = http.createServer(async (req, res) => {
       }
       return send(body, mime);
     }
-    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("X-Frame-Options", /^\/originals\/(bobbin|meltdown|aquacolor|huelift|skystack|explorers|moonpost|favorite|jigpic)\/index\.html$/.test(path) ? "SAMEORIGIN" : "DENY");
     if (!path.startsWith("/embed/"))
       res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
     if(path==="/ads.txt" && ["GET","HEAD"].includes(req.method)){
@@ -650,7 +653,7 @@ const server = http.createServer(async (req, res) => {
       return send(adManager.sellers(),"text/plain; charset=utf-8");
     }
     if (!path.startsWith("/api/")) {
-      if (["GET","HEAD"].includes(req.method) && /\.(webp|webm)$/.test(path)) {
+      if (["GET","HEAD"].includes(req.method) && (/\.(webp|webm)$/.test(path)||path.startsWith("/originals/"))) {
         const asset = one("SELECT mime,body,digest FROM site_assets WHERE path=?", path);
         check(asset,"Missing artwork",404);
         const tag = '"' + asset.digest + '"';

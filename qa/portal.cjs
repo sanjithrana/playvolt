@@ -33,10 +33,10 @@ async function check() {
   }
   let p = await page("home");
   assert.equal(await p.getByText(/^admin( console)?$/i).count(), 0);
-  assert.equal(await p.locator(".homeSpotlight .primary, .orbitPlay").count(), 7);
+  assert.equal(await p.locator(".homeSpotlight .primary, .orbitPlay:not(.gmArcade *)").count(), 7);
   await p.screenshot({ path: "qa/home2.png" });
   for (let i of [0, 1, 2, 3, 4, 5, 6]) {
-    await p.locator(".homeSpotlight .primary, .orbitPlay").nth(i).click();
+    await p.locator(".homeSpotlight .primary, .orbitPlay:not(.gmArcade *)").nth(i).click();
     await p
       .locator(".player canvas,.tiles button,.original button")
       .first()
@@ -308,5 +308,6 @@ check()
     await browser?.close();
     server.kill();
   });
+
 
 

@@ -50,11 +50,11 @@ export function GMPanel({games,options:o,change}){
   </section>
 }
 
-export function Walkthrough({config,game}){
+export function Walkthrough({config,game,feedId=""}){
   const [open,set]=useState(false);
-  const o=config?.providers.find(p=>p.key==="gamemonetize")?.options;
-  const id=o?.games[game.id];
-  if(!id||!o.walkthrough||game.stage!=="Full"||location.protocol!=="https:"||(window as any).playVoltConsent?.ads!==true)return null;
+  const o=feedId?{height:420,mini:false,color:"#176a69",walkthrough:true}:config?.providers.find(p=>p.key==="gamemonetize")?.options;
+  const id=feedId||o?.games[game.id];
+  if(!id||!o.walkthrough||game.stage!=="Full"||(!feedId&&(location.protocol!=="https:"||(window as any).playVoltConsent?.ads!==true)))return null;
   const options={gameid:id,width:"100%",height:o.height+"px",color:o.color,getAds:"false",miniPlayer:String(o.mini)};
   return <div className="pvManager"><button onClick={()=>set(!open)}>{open?"Close walkthrough":"Watch walkthrough"}</button>
     {open&&<iframe title="GameMonetize walkthrough" sandbox="allow-scripts allow-presentation" allowFullScreen style={{border:0,width:"100%",height:o.height}} srcDoc={'<body style="margin:0;color:white"><div id="gamemonetize-video"></div><script>window.VIDEO_OPTIONS='+JSON.stringify(options).replaceAll("<","\\u003c")+'</script><script src="https://api.gamemonetize.com/video.js" onerror="document.body.textContent=\'Video unavailable\'"></script>'}/>}
