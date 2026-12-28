@@ -1,8 +1,13 @@
 name = "playvolt"
+main = "worker.js"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist"
 
-# Smart Placement runs Pages Functions close to your primary D1 database
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/play/*", "/embed/*"]
+
+# Smart Placement runs Worker close to your primary D1 database
 [placement]
 mode = "smart"
 
@@ -22,14 +27,15 @@ enabled = true
 
 # Optional: Uncomment after running:
 #   npx wrangler r2 bucket create playvolt-builds
-# (Stores developer-uploaded ZIP/HTML builds & media outside D1/Pages limits)
+# (Stores developer-uploaded ZIP/HTML builds, covers & media)
 #
 # [[r2_buckets]]
 # binding = "BUILDS"
 # bucket_name = "playvolt-builds"
 
 # Secrets (never commit values to git):
-#   npx wrangler pages secret put OWNER_SETUP_KEY --project-name=playvolt
+#   Dashboard -> Settings -> Variables and Secrets -> Add Secret: OWNER_SETUP_KEY
+#   or CLI: npx wrangler secret put OWNER_SETUP_KEY
 #
 # Non-secret environment variables:
 # [vars]
