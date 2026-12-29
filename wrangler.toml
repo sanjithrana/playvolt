@@ -20,10 +20,6 @@ binding = "DB"
 database_name = "playvolt-db"
 database_id = "8be9bc67-ce51-47f6-9260-9cce8b6f6228"
 
-[[r2_buckets]]
-binding = "BUILDS"
-bucket_name = "playvolt-builds"
-
 # Secrets (never commit values to git):
 #   Dashboard -> Settings -> Variables and Secrets -> Add Secret: OWNER_SETUP_KEY
 #   or CLI: npx wrangler secret put OWNER_SETUP_KEY

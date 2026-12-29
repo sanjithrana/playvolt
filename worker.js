@@ -1,64 +1,67 @@
-// Native Cloudflare Worker entrypoint for PlayVolt
-// Serves:
-//   /api/*     -> D1-backed serverless API (functions/api/[[path]].js)
-//   /play/*    -> Game builds from R2 bucket (env.BUILDS), fallback to Static Assets
-//   /covers/*  -> Game covers from R2 bucket (env.BUILDS), fallback to Static Assets
-//   /embed/:id -> Redirects to /embed.html?id=:id
-//   /*         -> Static frontend bundle from dist/ (env.ASSETS), fallback to R2 site-assets
+// Native Cloudflare Worker entrypoint for PlayVolt (100% Free: D1 + Edge Cache + Static Assets)
+// Later you can swap serveD1 -> R2 with zero URL changes (/play/* and /covers/* stay identical).
 import { onRequest as middleware } from "./functions/_middleware.js";
 import { onRequest as apiHandler } from "./functions/api/[[path]].js";
 
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".htm": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".xml": "application/xml; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".gif": "image/gif",
-  ".ico": "image/x-icon",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2",
-  ".ttf": "font/ttf",
-  ".mp3": "audio/mpeg",
-  ".ogg": "audio/ogg",
-  ".wav": "audio/wav",
-  ".wasm": "application/wasm",
-  ".glb": "model/gltf-binary",
-  ".txt": "text/plain; charset=utf-8",
-};
-
-function mimeFor(key, obj) {
-  if (obj?.httpMetadata?.contentType) return obj.httpMetadata.contentType;
-  const dot = key.lastIndexOf(".");
-  if (dot >= 0) {
-    const ext = key.slice(dot).toLowerCase();
-    if (MIME[ext]) return MIME[ext];
-  }
-  return "application/octet-stream";
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
-async function serveR2(bucket, key, request, cacheControl = "public, max-age=604800") {
-  if (!bucket || !key || key.includes("..")) return null;
-  const obj = await bucket.get(key);
-  if (!obj) return null;
+async function serveD1(db, key, request, ctx, cacheControl = "public, max-age=604800") {
+  if (!db || !key || key.includes("..")) return null;
 
-  const etag = obj.httpEtag;
-  if (etag && request.headers.get("If-None-Match") === etag) {
-    return new Response(null, { status: 304, headers: { ETag: etag, "Cache-Control": cacheControl } });
+  // 1. Check Cloudflare Edge Cache first (0 D1 reads on cache hit!)
+  const cache = caches.default;
+  const cacheKey = new Request(request.url, { method: "GET" });
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  // 2. Read file metadata + base64 chunks from D1
+  let meta;
+  try {
+    meta = await db
+      .prepare("SELECT mime, size, chunks FROM d1_files WHERE key = ?")
+      .bind(key)
+      .first();
+  } catch {
+    return null;
+  }
+  if (!meta) return null;
+
+  const { results } = await db
+    .prepare("SELECT data FROM d1_chunks WHERE key = ? ORDER BY idx ASC")
+    .bind(key)
+    .all();
+  if (!results || results.length !== meta.chunks) return null;
+
+  let body;
+  if (results.length === 1) {
+    body = b64ToBytes(results[0].data);
+  } else {
+    const parts = results.map((r) => b64ToBytes(r.data));
+    const total = parts.reduce((s, p) => s + p.length, 0);
+    body = new Uint8Array(total);
+    let offset = 0;
+    for (const p of parts) {
+      body.set(p, offset);
+      offset += p.length;
+    }
   }
 
-  const headers = new Headers();
-  headers.set("Content-Type", mimeFor(key, obj));
-  headers.set("Cache-Control", cacheControl);
-  if (etag) headers.set("ETag", etag);
-  return new Response(obj.body, { status: 200, headers });
+  const res = new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": meta.mime || "application/octet-stream",
+      "Content-Length": String(body.length),
+      "Cache-Control": cacheControl,
+    },
+  });
+
+  if (ctx?.waitUntil) ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
 }
 
 export default {
@@ -86,34 +89,34 @@ export default {
         return Response.redirect(target.toString(), 302);
       }
 
-      // 3. Hosted HTML5 game files from R2 (play/<code>/...)
+      // 3. Hosted HTML5 game files from D1 (play/<code>/...) + Edge Cache
       if (path.startsWith("/play/")) {
         const key = path.slice(1);
-        const r2Res = await serveR2(env.BUILDS, key, request, "public, max-age=86400");
-        if (r2Res) return r2Res;
+        const d1Res = await serveD1(env.DB, key, request, ctx, "public, max-age=86400, s-maxage=604800");
+        if (d1Res) return d1Res;
         return env.ASSETS.fetch(request);
       }
 
-      // 4. Game covers from R2 (covers/<code> or covers/<code>.webp)
+      // 4. Game covers from D1 (covers/<code> or covers/<code>.<ext>) + Edge Cache
       if (path.startsWith("/covers/")) {
         const rawKey = path.slice(1);
-        const r2Res =
-          (await serveR2(env.BUILDS, rawKey, request, "public, max-age=604800")) ||
-          (await serveR2(env.BUILDS, `${rawKey}.webp`, request, "public, max-age=604800")) ||
-          (await serveR2(env.BUILDS, `${rawKey}.png`, request, "public, max-age=604800")) ||
-          (await serveR2(env.BUILDS, `${rawKey}.jpg`, request, "public, max-age=604800"));
-        if (r2Res) return r2Res;
+        const d1Res =
+          (await serveD1(env.DB, rawKey, request, ctx, "public, max-age=604800, s-maxage=2592000")) ||
+          (await serveD1(env.DB, `${rawKey}.webp`, request, ctx, "public, max-age=604800, s-maxage=2592000")) ||
+          (await serveD1(env.DB, `${rawKey}.png`, request, ctx, "public, max-age=604800, s-maxage=2592000")) ||
+          (await serveD1(env.DB, `${rawKey}.jpg`, request, ctx, "public, max-age=604800, s-maxage=2592000"));
+        if (d1Res) return d1Res;
         return new Response("Cover not found", { status: 404 });
       }
 
-      // 5. Frontend static assets (with R2 site-assets fallback for art*.webp / posters)
+      // 5. Frontend static assets (with D1 site-assets fallback for art*.webp / posters)
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes.status !== 404) return assetRes;
 
       if (/\.(webp|png|jpg|jpeg|svg|gif)$/i.test(path)) {
         const rel = path.replace(/^\/+/, "");
-        const r2Res = await serveR2(env.BUILDS, `site-assets/${rel}`, request, "public, max-age=604800");
-        if (r2Res) return r2Res;
+        const d1Res = await serveD1(env.DB, `site-assets/${rel}`, request, ctx, "public, max-age=604800, s-maxage=2592000");
+        if (d1Res) return d1Res;
       }
 
       return assetRes;

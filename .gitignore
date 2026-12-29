@@ -39,4 +39,6 @@ qa/*
 *.log
 .DS_Store
 Thumbs.db
+.d1-upload/
+.r2-stage/
 !data/feed.sqlite
