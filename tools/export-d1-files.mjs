@@ -15,8 +15,8 @@ import { homedir } from "node:os";
 
 const DATA_DIR = process.env.DATA_DIR || resolve(homedir(), ".playvolt");
 const OUT_DIR = resolve(".d1-upload");
-const CHUNK_RAW_BYTES = 450 * 1024; // ~600 KB base64 per row (safely under D1 statement limit)
-const BATCH_MAX_BYTES = 12 * 1024 * 1024; // ~12 MB SQL per batch file
+const CHUNK_RAW_BYTES = 60 * 1024; // ~80 KB base64 per row (strictly under D1's 100 KB statement limit)
+const BATCH_MAX_BYTES = 25 * 1024 * 1024; // ~25 MB SQL per batch file (fewer uploads)
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
