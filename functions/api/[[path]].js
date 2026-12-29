@@ -238,6 +238,64 @@ export async function onRequest(context) {
 
     // Public Edge-Cached GET Endpoints
     if (request.method === "GET") {
+      if (subPath === "arcade") {
+        const games = await getLiveGames(db);
+        const genres = [...new Set(games.map((g) => g.genre))].sort();
+        if (url.searchParams.has("originals")) {
+          return json([], 200, { "Cache-Control": "public, max-age=120, s-maxage=300" });
+        }
+        if (url.searchParams.has("shelves")) {
+          const mapItem = (g) => ({
+            id: g.id,
+            title: g.title,
+            genre: g.genre,
+            cover: g.cover,
+            provider: "PlayVolt",
+            rating: g.avgStars || null,
+          });
+          const top = [...games].sort((a, b) => b.rkScore - a.rkScore || b.plays - a.plays).slice(0, 10).map(mapItem);
+          const shelves = [
+            { title: "Top Games", items: top },
+            ...genres
+              .map((title) => ({
+                title,
+                items: games.filter((g) => g.genre === title).slice(0, 10).map(mapItem),
+              }))
+              .filter((s) => s.items.length),
+          ];
+          return json(shelves, 200, { "Cache-Control": "public, max-age=120, s-maxage=300" });
+        }
+        const id = Number(url.searchParams.get("id") || 0);
+        if (id) {
+          const g = games.find((x) => x.id === id) || null;
+          return json({ game: g }, 200, { "Cache-Control": "public, max-age=60" });
+        }
+        const genre = (url.searchParams.get("genre") || "").trim();
+        const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+        const offset = Math.max(0, Math.min(100000, parseInt(url.searchParams.get("offset") || "0", 10) || 0));
+        const filtered = games.filter(
+          (g) =>
+            (!genre || g.genre === genre) &&
+            (!q || `${g.title} ${g.extraTags || ""} ${g.genre}`.toLowerCase().includes(q)),
+        );
+        return json(
+          {
+            genres,
+            total: filtered.length,
+            rows: filtered.slice(offset, offset + 30).map((g) => ({
+              id: g.id,
+              title: g.title,
+              genre: g.genre,
+              cover: g.cover,
+              provider: "PlayVolt",
+              rating: g.avgStars || null,
+            })),
+          },
+          200,
+          { "Cache-Control": "public, max-age=120, s-maxage=300" },
+        );
+      }
+
       if (subPath === "credits") {
         const { results } = await db
           .prepare(
@@ -476,6 +534,12 @@ export async function onRequest(context) {
         await db.prepare("UPDATE metrics SET sessions = sessions + 1 WHERE gid = ?").bind(id).run();
       }
       return json({ ok: true });
+    }
+
+    if (subPath === "worlds") {
+      if (p.action === "shelves") return json([]);
+      if (p.action === "directory") return json({ groups: [], total: 0, rows: [] });
+      return json({ ok: true, rows: [], total: 0 });
     }
 
     if (subPath === "rewards") {
