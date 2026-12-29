@@ -81,12 +81,15 @@ export default {
         });
       }
 
-      // 2. Embed shortcut redirect & clean route redirects (/admin -> /#admin, etc.)
+      // 2. Serve SPA index.html directly for /admin routes (src/main.tsx uses location.pathname === "/admin"!)
+      if (["/admin", "/admin/", "/admin/store", "/admin/ads"].includes(path.toLowerCase())) {
+        return env.ASSETS.fetch(new Request(new URL("/", url.origin), { method: "GET" }));
+      }
+      // Clean redirects for hash-routed pages
       const hashRoutes = {
-        "/admin": "/#admin",
-        "/developer": "/#developer",
+        "/developer": "/#Developer",
         "/profile": "/#profile",
-        "/publishers": "/#publishers",
+        "/publishers": "/#Publishers",
         "/credits": "/#credits",
         "/store": "/#store",
         "/wallet": "/#wallet",

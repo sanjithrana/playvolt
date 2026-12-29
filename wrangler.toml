@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/play/*", "/covers/*", "/embed/*", "/admin", "/developer", "/profile", "/publishers", "/credits", "/store", "/wallet", "/art*.webp", "/thumb-*.webp", "/posters/*"]
+run_worker_first = ["/api/*", "/play/*", "/covers/*", "/embed/*", "/admin", "/admin/*", "/developer", "/profile", "/publishers", "/credits", "/store", "/wallet", "/art*.webp", "/thumb-*.webp", "/posters/*"]
 
 # Smart Placement runs Worker close to your primary D1 database
 [placement]
