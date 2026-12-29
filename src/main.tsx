@@ -286,6 +286,11 @@ const api = async (path: string, body?: any) => {
   // Seamless Cloudflare Pages static fallback mode
   if (path === "state") {
     const r = await fetch("/catalog.json");
+    if (!r.ok) {
+      throw Error(
+        "Database (DB) is not connected or seeded yet. Bind playvolt-db as DB in Cloudflare Workers Settings and run schema.sql + seed-d1.sql.",
+      );
+    }
     const d = await r.json();
     const ratings = readStaticRatings();
     return {
