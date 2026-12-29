@@ -81,7 +81,19 @@ export default {
         });
       }
 
-      // 2. Embed shortcut redirect
+      // 2. Embed shortcut redirect & clean route redirects (/admin -> /#admin, etc.)
+      const hashRoutes = {
+        "/admin": "/#admin",
+        "/developer": "/#developer",
+        "/profile": "/#profile",
+        "/publishers": "/#publishers",
+        "/credits": "/#credits",
+        "/store": "/#store",
+        "/wallet": "/#wallet",
+      };
+      if (hashRoutes[path.toLowerCase()]) {
+        return Response.redirect(url.origin + hashRoutes[path.toLowerCase()], 302);
+      }
       if (path.startsWith("/embed/")) {
         const id = path.slice(7).split("/")[0];
         const target = new URL("/embed.html", url.origin);
